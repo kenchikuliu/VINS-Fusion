@@ -1,0 +1,53 @@
+一. 建图：
+step1:开启终端
+cd /home/slam/VINS-Fusion
+source devel/setup.bash
+roslaunch vins vins_rviz.launch
+
+
+step2:开启终端
+cd /home/slam/VINS-Fusion 
+source devel/setup.bash
+rosrun vins vins_node ./src/VINS-Fusion/config/euroc/euroc_stereo_config.yaml
+
+
+step3:开启另一个终端
+cd /home/slam/VINS-Fusion 
+source devel/setup.bash
+rosrun loop_fusion loop_fusion_node ./src/VINS-Fusion/config/euroc/euroc_stereo_config.yaml
+
+数据集跑完后按s键盘再按 enter 保存地图。
+
+
+step4:开启另一个终端
+cd /home/slam/datasets
+rosbag play MH_01_easy.bag
+
+
+
+二. 重定位并加在地图:
+
+step1:开启终端
+cd /home/slam/VINS-Fusion
+source devel/setup.bash
+roslaunch vins vins_rviz.launch
+
+
+step2:开启终端
+cd /home/slam/VINS-Fusion 
+source devel/setup.bash
+rosrun vins vins_node ./src/VINS-Fusion/config/euroc/euroc_stereo_config.yaml
+
+
+step3:开启另一个终端
+cd /home/slam/VINS-Fusion 
+source devel/setup.bash
+rosrun loop_fusion loop_fusion_node ./src/VINS-Fusion/config/euroc/euroc_stereo_config.yaml
+
+step4:开启另一个终端  从28秒开始运行是为了模型真实相机从任意位置开始启动相机
+cd /home/slam/datasets
+rosbag play --start 28 MH_01_easy.bag
+
+
+查看相机的重定位位置
+rostopic echo /loop_fusion/odometry_rect
